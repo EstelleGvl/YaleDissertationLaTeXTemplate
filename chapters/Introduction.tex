@@ -1,0 +1,30 @@
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+\markboth{Introduction}{Introduction}
+
+This is a sample introduction chapter. Replace it with dissertation text.
+
+Here is a regular bibliographic footnote citation.\footcite{sample_book_2024} Here is a manuscript mention using the dedicated manuscript system: \ms{ms001}.
+
+\section{A Figure}
+
+Figures should be placed as close as possible to their reference in the text. Convert SVG files to PDF or PNG before including them.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{%
+        \begin{minipage}[c][2.2in][c]{0.75\textwidth}
+            \centering
+            Placeholder figure
+        \end{minipage}%
+    }
+    \caption{A placeholder figure drawn directly in LaTeX. Replace this box with an image when needed.}
+    \label{fig:placeholder}
+\end{figure}
+
+\section{A Code Block}
+
+\begin{lstlisting}
+def hello():
+    print("Hello, dissertation.")
+\end{lstlisting}

@@ -1,0 +1,43 @@
+\chapter{Sample Chapter}
+
+This chapter demonstrates a table that can continue across pages. Use \texttt{longtable} for tables that are too long for one page.
+
+\begingroup
+\small
+\setstretch{1.15}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{0pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.92}
+
+\begin{longtable}{|p{0.25\textwidth}|p{0.25\textwidth}|p{0.40\textwidth}|}
+\caption{Sample Longtable}
+\label{tab:sample-longtable}\\
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Notes} \\
+\hline
+\endfirsthead
+
+\caption[]{Sample Longtable, continued}\\
+\hline
+\textbf{Field} & \textbf{Type} & \textbf{Notes} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{3}{r}{\textit{Continued on next page}}\\
+\endfoot
+
+\hline
+\endlastfoot
+
+Sample field & Text field & A short explanation. \\
+\hline
+Another field & Controlled vocabulary & A longer note can wrap inside this cell without leaving the page. \\
+\hline
+Manuscript & Pointer field & Use a separate manuscript bibliography when manuscripts should be tracked separately from secondary sources. \\
+\hline
+\end{longtable}
+\endgroup
+
+The table is referenced as Table~\ref{tab:sample-longtable}.

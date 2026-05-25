@@ -1,0 +1,167 @@
+\documentclass[12pt]{yalephd}
+
+% Yale GSAS doctoral dissertation template.
+% Always verify current Graduate School and departmental requirements before deposit.
+% Template prepared by Estelle Guéville.
+% Contact: estelle.gueville@yale.edu
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lscape}
+\usepackage{times}
+\usepackage{float}
+\usepackage{amssymb}
+\usepackage{afterpage}
+\usepackage{epsfig}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[hang,flushmargin]{footmisc}
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\usepackage{imakeidx}
+\makeindex[name=manuscripts,title={Manuscripts},columns=1]
+
+% Chicago-style notes with biber.
+\usepackage[backend=biber,notes]{biblatex-chicago}
+\addbibresource{bibfile.bib}
+\addbibresource{manuscripts.bib}
+
+% Optional Zotero cleanup for the main bibliography only.
+\DeclareSourcemap{%
+    \maps[datatype=bibtex]{%
+        \map{%
+            \perdatasource{bibfile.bib}
+            \step[fieldset=note, null]
+            \step[fieldset=abstract, null]
+            \step[fieldset=keywords, null]
+            \step[fieldset=file, null]
+            \step[fieldset=annotation, null]
+            \step[fieldset=isbn, null]
+            \step[fieldset=issn, null]
+            \step[fieldset=urldate, null]
+            \step[fieldset=eprint, null]
+            \step[fieldset=eprinttype, null]
+            \step[fieldset=eprintclass, null]
+        }%
+        \map{%
+            \perdatasource{bibfile.bib}
+            \pertype{article}\step[fieldset=url, null]
+            \pertype{book}\step[fieldset=url, null]
+            \pertype{incollection}\step[fieldset=url, null]
+            \pertype{inproceedings}\step[fieldset=url, null]
+            \pertype{thesis}\step[fieldset=url, null]
+            \pertype{report}\step[fieldset=url, null]
+            \pertype{misc}\step[fieldset=url, null]
+        }%
+    }%
+}
+
+\definecolor{linkColor}{rgb}{0.,0.11,0.22}
+\definecolor{YaleBlue}{rgb}{0.0,0.22,0.444}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    breakatwhitespace=false,
+    columns=fullflexible,
+    frame=single,
+    keepspaces=true
+}
+
+% Manuscript inline handle: prints the canonical label from manuscripts.bib
+% and adds the manuscript to a dedicated index that records page numbers.
+% Usage: \ms{ms001} or \ms[Custom display text]{ms001}
+\DeclareCiteCommand{\mslabel}
+    {}
+    {\iffieldundef{shorthand}
+        {\printfield{title}}
+        {\printfield{shorthand}}}
+    {}
+    {}
+
+\input{manuscript_index_entries}
+
+\newcommand{\msaddindex}[1]{%
+    \ifcsname msindex@#1\endcsname
+        \csname msindex@#1\endcsname
+    \else
+        \index[manuscripts]{#1@\protect\mslabel{#1}}%
+    \fi
+}
+
+\newcommand{\ms}[2][]{%
+    \ifstrempty{#1}{%
+        \textsc{\mslabel{#2}}%
+    }{%
+        \textsc{#1}%
+    }%
+    \msaddindex{#2}%
+}
+
+% Load hyperref late.
+\usepackage[colorlinks=true,linkcolor=YaleBlue,citecolor=YaleBlue,urlcolor=YaleBlue]{hyperref}
+
+\begin{document}
+
+\newcommand{\unit}[1]{\ensuremath{\, \mathrm{#1}}}
+
+\titleformat{\chapter}[display]
+    {\fontfamily{ptm}\huge\bfseries}{\chaptertitlename\ \thechapter}{5pt}{\centering\singlespacing\huge}
+\titlespacing*{\chapter}{0pt}{50pt}{30pt}
+
+\title{Dissertation Title: Subtitle}
+\author{Full Name of Author}
+\advisor{Full Name of Advisor}
+\date{Month Year}
+
+% Yale places the abstract immediately before the title page.
+\input{abstract}
+
+\maketitle
+\makecopyright
+
+% Main text is double-spaced. Footnotes, captions, bibliographic references,
+% tables, and long quotations may be single-spaced according to Yale guidance.
+\doublespacing
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\input{acknowledgements}
+\input{dedication}
+
+\mainmatter
+
+\include{chapters/Introduction}
+\part{Part One Title}
+\include{chapters/Chapter1}
+\include{chapters/Chapter2}
+\part{Part Two Title}
+\include{chapters/Chapter3}
+\include{chapters/Chapter4}
+\part{Part Three Title}
+\include{chapters/Chapter5}
+\include{chapters/Chapter6}
+\include{chapters/Conclusion}
+
+\addcontentsline{toc}{chapter}{Manuscripts}
+\begingroup
+\singlespacing
+\printindex[manuscripts]
+\endgroup
+
+\addcontentsline{toc}{chapter}{Bibliography}
+\begingroup
+\singlespacing
+\setlength{\bibitemsep}{\baselineskip}
+\printbibliography[nottype=manuscript,notkeyword=manuscript]
+\endgroup
+
+\end{document}

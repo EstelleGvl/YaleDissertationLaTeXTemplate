@@ -12,6 +12,11 @@ BIB_PATH = ROOT / "manuscripts.bib"
 INDEX_PATH = ROOT / "manuscript_index_entries.tex"
 
 SPECIALS = {
+    "\\": r"\textbackslash{}",
+    "{": r"\{",
+    "}": r"\}",
+    "~": r"\textasciitilde{}",
+    "^": r"\textasciicircum{}",
     "&": r"\&",
     "%": r"\%",
     "$": r"\$",
@@ -81,7 +86,14 @@ def field_line(name, value):
 
 def main():
     with CSV_PATH.open(encoding="utf-8-sig", newline="") as handle:
-        rows = list(csv.DictReader(handle))
+        reader = csv.DictReader(handle)
+        required = {"Manuscript H-ID", "Manuscript Record Title",
+                    "Holding Institution Record Title", "Country",
+                    "Institution City", "Call number", "Ms Dating"}
+        missing = required - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError("Missing CSV columns: " + ", ".join(sorted(missing)))
+        rows = list(reader)
 
     bib_entries = []
     index_lines = [
@@ -89,10 +101,16 @@ def main():
         "% These definitions make the Manuscripts index sort as Country > City > Manuscript.",
     ]
 
-    for row in rows:
+    seen = set()
+    for row_number, row in enumerate(rows, start=2):
         heuristid = clean(row.get("Manuscript H-ID"))
-        if not heuristid:
+        if not heuristid and not any(clean(v) for v in row.values()):
             continue
+        if not re.fullmatch(r"[0-9]+", heuristid):
+            raise ValueError(f"CSV row {row_number}: Manuscript H-ID must contain only digits")
+        if heuristid in seen:
+            raise ValueError(f"CSV row {row_number}: duplicate Manuscript H-ID {heuristid}")
+        seen.add(heuristid)
 
         key = "ms" + re.sub(r"\D", "", heuristid)
         record_title = clean(row.get("Manuscript Record Title"))

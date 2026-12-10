@@ -1,3 +1,57 @@
-\chapter{Second Sample Chapter}
+\chapter{Tables, Figures, and References}
 
-This sample chapter belongs to Part One. Replace it with dissertation content or remove its \texttt{\textbackslash include} line from \texttt{Dissertation.tex}.
+These examples use image files and published sources supplied with the template. For instructions on adapting them, see the user guide.
+
+\section{A Short Table}
+
+Table~\ref{tab:sources} uses a wrapping column so that longer descriptions fit the page. Its heading is above the table.
+
+\begin{table}[htbp]
+    \caption{Illustrative sources by category}
+    \label{tab:sources}
+    \centering
+    \begin{tabularx}{\linewidth}{lXr}
+        \toprule
+        Category & Description & Count \\
+        \midrule
+        Manuscripts & Witnesses in a hypothetical corpus & 12 \\
+        Editions & Printed texts consulted for comparison & 8 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Two Image Files in One Figure}
+
+Figure~\ref{fig:paired} shows two real image files in adjacent panels. Each panel has its own caption and label; the whole figure also has a caption and label. Figure~\ref{fig:paired-b} refers specifically to the second panel. Change the filenames to substitute your own images.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{figures/intro_marie_france.png}
+        \caption{Marie de France writing.}
+        \label{fig:paired-a}
+    \end{subfigure}\hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.32\textheight,keepaspectratio]{figures/intro_bridget_nurembergVI43f.jpg}
+        \caption{St. Bridget at her writing desk.}
+        \label{fig:paired-b}
+    \end{subfigure}
+    \caption[Marie de France and St. Bridget writing]{Marie de France writing (left), \ms{ms002}, fol.~256r; St. Bridget at her writing desk (right), \ms{ms003}, fol.~236v.}
+    \label{fig:paired}
+\end{figure}
+
+\section{A Book, an Article, and a Doctoral Thesis}
+
+The book citation includes a page range and demonstrates the shortened form after the first citation in the introduction.\footcite[45--47]{beach_women_2004}
+
+A journal article uses an article record, with the journal name, volume, issue, article identifier, and DOI.\footcite{radini_medieval_2019} Here is a second citation to that article, with a pinpoint page reference.\footcite[3]{radini_medieval_2019}
+
+Alison Beach's doctoral thesis shows a thesis record with the degree type, university, year, and repository URL.\footcite{beach_female_1996} A later thesis citation can also include a page reference.\footcite[12]{beach_female_1996}
+
+The catalogue fields and citation keys are in \texttt{bibfile.bib}. All three works appear automatically in the bibliography because they are cited here. 
+
+\section{Manuscript Labels and Indexing}
+
+The manuscript \ms{ms002} appears under France and Paris in the manuscript index. The shortened display \ms[BnF Français 603]{ms001} still indexes the same manuscript as the full Paris label in the introduction. Folio references are typed after the command: \ms[BnF Français 603]{ms001}, fol.~81v.

@@ -2,25 +2,28 @@
 \addcontentsline{toc}{chapter}{Introduction}
 \markboth{Introduction}{Introduction}
 
-This is a sample introduction chapter. Replace it with dissertation text.
+This introduction shows an example of a real book citation and an image loaded from a file.
 
-Here is a regular bibliographic footnote citation.\footcite{sample_book_2024} Here is a manuscript mention using the dedicated manuscript system: \ms{ms001}.
+Alison Beach's \emph{Women as Scribes} provides the book example in the bibliography.\footcite{beach_women_2004} A separate manuscript reference uses the manuscript catalogue and index: \ms{ms001}.
 
-\section{A Figure}
+\section{Including an Image File}
 
-Figures should be placed as close as possible to their reference in the text. Convert SVG files to PDF or PNG before including them.
+Figure~\ref{fig:christine-writing} loads the PNG file supplied in the \texttt{figures} folder. Its caption appears below the image.
 
 \begin{figure}[htbp]
     \centering
-    \fbox{%
-        \begin{minipage}[c][2.2in][c]{0.75\textwidth}
-            \centering
-            Placeholder figure
-        \end{minipage}%
-    }
-    \caption{A placeholder figure drawn directly in LaTeX. Replace this box with an image when needed.}
-    \label{fig:placeholder}
+    \includegraphics[width=0.55\linewidth,height=0.58\textheight,keepaspectratio]{figures/intro_christine_fr603.png}
+    \caption[Christine de Pizan writing]{Christine de Pizan writing. \ms{ms001}, fol.~81v. Image and manuscript identification from Estelle Guéville's dissertation; see \texttt{figures/README.md}.}
+    \label{fig:christine-writing}
 \end{figure}
+
+To use your own image, upload it to the \texttt{figures} folder and change the filename in this command:
+
+\begin{lstlisting}
+\includegraphics[width=0.55\linewidth]{figures/intro_christine_fr603.png}
+\end{lstlisting}
+
+The width is a proportion of the available line width. Keep the caption below the image, and put the label immediately after the caption. Use \texttt{\string\ref} to refer to the figure number automatically. PDF and PNG files can be included in the same way; convert SVG files to PDF or PNG first.
 
 \section{A Code Block}
 

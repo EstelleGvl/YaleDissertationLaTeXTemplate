@@ -1,6 +1,3 @@
-add_cus_dep('idx', 'ind', 0, 'makeindex');
-
-sub makeindex {
-    my ($base) = @_;
-    return system "makeindex -o \"$base.ind\" \"$base.idx\"";
-}
+# latexmk detects the named manuscripts.idx written by imakeidx.
+# noautomatic in Dissertation.tex leaves index processing to latexmk.
+$makeindex = 'makeindex %O -o %D %S';

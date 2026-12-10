@@ -5,12 +5,31 @@
 % Template prepared by Estelle Guéville.
 % Contact: estelle.gueville@yale.edu
 
+% pdfLaTeX is the simplest option; XeLaTeX/LuaLaTeX support wider Unicode.
+\usepackage{iftex}
+\ifPDFTeX
+    \usepackage[utf8]{inputenc}
+    \usepackage[T1]{fontenc}
+    \usepackage{times}
+    \renewcommand{\ttdefault}{lmtt} % Avoid requiring Courier for code examples.
+\else
+    \usepackage{fontspec}
+    \IfFontExistsTF{TeX Gyre Termes}
+        {\setmainfont{TeX Gyre Termes}}
+        {\setmainfont{lmroman10-regular.otf}[
+            BoldFont=lmroman10-bold.otf,
+            ItalicFont=lmroman10-italic.otf,
+            BoldItalicFont=lmroman10-bolditalic.otf]}
+    \IfFontExistsTF{TeX Gyre Heros}
+        {\setsansfont{TeX Gyre Heros}}
+        {\setsansfont{lmsans10-regular.otf}}
+    \setmonofont{lmmono10-regular.otf}
+    % For medieval signs, install/upload Junicode and uncomment:
+    % \newfontfamily\medievalfont{Junicode}
+\fi
 \usepackage{graphicx}
 \graphicspath{{figures/}}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{lscape}
-\usepackage{times}
+\usepackage{pdflscape}
 \usepackage{float}
 \usepackage{amssymb}
 \usepackage{afterpage}
@@ -18,49 +37,45 @@
 \usepackage{longtable}
 \usepackage{booktabs}
 \usepackage{array}
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\dissertationtablestyle}{\small\singlespacing}
 \usepackage{xcolor}
 \usepackage{listings}
 \usepackage{setspace}
 \usepackage[hang,flushmargin]{footmisc}
+\setlength{\footnotesep}{\baselineskip}
 \usepackage{titlesec}
 \usepackage{etoolbox}
+\AtBeginEnvironment{table}{\dissertationtablestyle}
+\AtBeginEnvironment{longtable}{\dissertationtablestyle}
+\captionsetup{font=small,labelfont=normalfont,singlelinecheck=false}
+\captionsetup[table]{position=top}
+\setlength{\emergencystretch}{2em}
+% Separate entries in the single-spaced contents and illustration lists.
+\makeatletter
+% Add spacing inside LaTeX's tocdepth check: hidden headings add no space.
+\patchcmd{\@dottedtocline}
+    {\vskip \z@ \@plus.2\p@}
+    {\vskip\baselineskip}
+    {}{\PackageError{yalecontents}{Could not configure contents spacing}{Check the definition of \string\@dottedtocline.}}
+\makeatother
 \usepackage{imakeidx}
-\makeindex[name=manuscripts,title={Manuscripts},columns=1]
+\makeindex[noautomatic,name=manuscripts,title={Manuscripts},columns=1]
 
 % Chicago-style notes with biber.
 \usepackage[backend=biber,notes]{biblatex-chicago}
 \addbibresource{bibfile.bib}
 \addbibresource{manuscripts.bib}
 
-% Optional Zotero cleanup for the main bibliography only.
-\DeclareSourcemap{%
-    \maps[datatype=bibtex]{%
-        \map{%
-            \perdatasource{bibfile.bib}
-            \step[fieldset=note, null]
-            \step[fieldset=abstract, null]
-            \step[fieldset=keywords, null]
-            \step[fieldset=file, null]
-            \step[fieldset=annotation, null]
-            \step[fieldset=isbn, null]
-            \step[fieldset=issn, null]
-            \step[fieldset=urldate, null]
-            \step[fieldset=eprint, null]
-            \step[fieldset=eprinttype, null]
-            \step[fieldset=eprintclass, null]
-        }%
-        \map{%
-            \perdatasource{bibfile.bib}
-            \pertype{article}\step[fieldset=url, null]
-            \pertype{book}\step[fieldset=url, null]
-            \pertype{incollection}\step[fieldset=url, null]
-            \pertype{inproceedings}\step[fieldset=url, null]
-            \pertype{thesis}\step[fieldset=url, null]
-            \pertype{report}\step[fieldset=url, null]
-            \pertype{misc}\step[fieldset=url, null]
-        }%
-    }%
-}
+% Zotero software records need a supported Chicago entry type.
+% Other exported fields are preserved; edit unwanted notes/URLs in bibfile.bib.
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{
+    \perdatasource{bibfile.bib}
+    \step[typesource=software,typetarget=online]
+}}}
 
 \definecolor{linkColor}{rgb}{0.,0.11,0.22}
 \definecolor{YaleBlue}{rgb}{0.0,0.22,0.444}
@@ -104,6 +119,7 @@
     \msaddindex{#2}%
 }
 
+\usepackage{xurl}
 % Load hyperref late.
 \usepackage[colorlinks=true,linkcolor=YaleBlue,citecolor=YaleBlue,urlcolor=YaleBlue]{hyperref}
 
@@ -112,56 +128,65 @@
 \newcommand{\unit}[1]{\ensuremath{\, \mathrm{#1}}}
 
 \titleformat{\chapter}[display]
-    {\fontfamily{ptm}\huge\bfseries}{\chaptertitlename\ \thechapter}{5pt}{\centering\singlespacing\huge}
+    {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{5pt}{\centering\singlespacing\huge}
 \titlespacing*{\chapter}{0pt}{50pt}{30pt}
 
 \title{Dissertation Title: Subtitle}
 \author{Full Name of Author}
 \advisor{Full Name of Advisor}
-\date{Month Year}
+\date{May 2027}
+\conferralyear{2027}
+\copyrightyear{2027} % For a December 2027 degree, use 2028.
+% \committeechair{Full Name} % Only if different from the adviser.
 
-% Yale places the abstract immediately before the title page.
-\input{abstract}
-
+% Current Yale order (Registrar guide checked December 9, 2026).
 \maketitle
 \makecopyright
-
-% Main text is double-spaced. Footnotes, captions, bibliographic references,
-% tables, and long quotations may be single-spaced according to Yale guidance.
 \doublespacing
+\input{abstract}
+\input{lay-summary}
 
+\begingroup
+\singlespacing
 \tableofcontents
-\listoffigures
-\listoftables
+\endgroup
 
+\clearpage
 \input{acknowledgements}
 \input{dedication}
+
+% Lists follow acknowledgements and dedication.
+\begingroup
+\singlespacing
+\listoffigures
+\listoftables
+\endgroup
 
 \mainmatter
 
 \include{chapters/Introduction}
-\part{Part One Title}
+% Optional: insert \part{Part Title} before a group of chapters.
+\part{Part Title}
 \include{chapters/Chapter1}
 \include{chapters/Chapter2}
-\part{Part Two Title}
-\include{chapters/Chapter3}
-\include{chapters/Chapter4}
-\part{Part Three Title}
-\include{chapters/Chapter5}
-\include{chapters/Chapter6}
 \include{chapters/Conclusion}
 
-\addcontentsline{toc}{chapter}{Manuscripts}
+\appendix
+\include{chapters/AppendixA}
+\include{chapters/AppendixB}
+
 \begingroup
 \singlespacing
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Manuscripts}
 \printindex[manuscripts]
 \endgroup
 
-\addcontentsline{toc}{chapter}{Bibliography}
 \begingroup
 \singlespacing
 \setlength{\bibitemsep}{\baselineskip}
-\printbibliography[nottype=manuscript,notkeyword=manuscript]
+\printbibliography[heading=bibintoc,nottype=manuscript,notkeyword=manuscript]
 \endgroup
 
 \end{document}

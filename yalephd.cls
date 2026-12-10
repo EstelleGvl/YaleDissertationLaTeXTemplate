@@ -1,83 +1,9 @@
-% yalephd.cls
-%
-% LaTeX2e document class that meets format requirements (as of March
-% 2000) for a doctoral dissertation to be submitted to Yale University,
-% Graduate School of Arts and Sciences.
-%
-% Version 1.0   1996/03/15  Initial release (as yalethesis.cls)
-%
-%   James Szinger, Yale ACS/SECF, March 1996
-%   James.Szinger@Yale.Edu
-%
-% Version 2.0   2000/03/15      Minor changes in Yale GS requirements.
-%
-%   Una Smith, Dept. of Ecology and Evolutionary Biology, March 2000
-%   una.smith@yale.edu
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
-% User documentation:
-%
-% First, get a copy of the booklet "Preparation and submission of the Doctoral Dissertation" from the Graduate School. Then, ask your department and advisor if there any other requirements.
-%
-% This class conforms to the Graduate School's current requirements (as of March 2000), in the sense that it was accepted without any quibbles.  However, requirements change, so check the fine print. Also, some departments may have additional requirements which are
-% not included in this class.
-%
-% Since ultimate responsibility rests with you, the candidate, you should verify that the resulting dissertation meets requirements of your department and the Graduate School.
-%
-% 12pt type is easiest to read. Please be kind to your readers.
-%
-% Here's an outline of how to use this class in the file example.tex:
-%
-% The preamble should use the \author command to set the author's name, the \date command to set the month and year the degree will be awarded, and the \advisor command to set the name of the dissertation
-% advisor.
-%
-% The front matter should have (in this order):
-%   abstract
-%   title page
-%   copyright notice page
-%   table of contents
-%   list of figures, if any (order of lists is optional)
-%       list of tables, if any
-%       acknowledgments (optional)
-%       glossary (optional)
-%
-% A dedication may also be included in the front matter, presumably after the copyright notice page and before the table of contents.
-%
-% The abstract environment and the \maketitle command of the standard LaTeX book class are redefined to meet Graduate School requirements.
-% A \makecopyright command is provide to create the copright notice.
-%
-% The body is standard LaTeX stuff.
-%
-% The appendices (if any) and bibliography are the end matter.  The style of the bibliography is left to you.
-%
-% There is a new class option 'draft' which you may find useful. It places on the title page and in the page headings the current date and a message indicating that the copy is a draft.  This is helpful when you're editing and have several drafts scattered about.
-%
-% Summary:
-%
-% Just like the report document class but
-%
-% class options: draft adds `draft of \today' to page heading
-%                      and title page
-%                twopage, twocolumn, landscape and papersize
-%                      options are ignored
-%
-% abstract environment redefined to have Yale heading.
-%
-% \maketitle produces Yale title page
-%
-% \mainmatter resets paging for the body.
-%
-% \advisor command to set the name of the dissertation advisor
-%
-% \makecopyright command to produce the copyright page.
-%
-% The standard \date command should be used to set the month and year the degree is to be awarded.
-%
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-%
+% Yale dissertation class. Updated December 9, 2026.
+% Based on yalethesis/yalephd by James Szinger (1996) and Una Smith (2000).
+% Humanities template maintained by Estelle Guéville.
+% See README.md and the current Yale Registrar guide before submission.
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
-\ProvidesClass{yalephd}[2000/03/15 Yale doctoral dissertation class]
+\ProvidesClass{yalephd}[2026/12/09 Yale doctoral dissertation class]
 
 % Warn user that the following options are ignored because they are disallowed by the Yale Graduate School:
 %
@@ -136,101 +62,82 @@
 
 \catcode`\@=11\relax
 
-%--------------------------------------------------------------------
-% Slightly redefine pagestyle headings from standard book class.
-%--------------------------------------------------------------------
 
-\ifdraft
-  \markboth{Draft of \today}{Draft of \today}
-\else
-  \def\ps@headings{%
-    \let\@oddfoot\@empty
-    \def\@oddhead{\MakeUppercase{\rightmark}\hfil\thepage}%
-    \let\@mkboth\markboth
-    \def\chaptermark##1{%
-      \markright {%
-        \ifnum \c@secnumdepth >\m@ne
-            \@chapapp\ \thechapter. \ %
-        \fi
-        ##1}}}
-\fi
+% Front matter updated to the Yale Registrar's fall 2026 guide.
+% The historical class authors are credited above; old usage notes are superseded.
+\newcommand{\conferralyear}[1]{\gdef\@conferralyear{#1}}
+\newcommand{\copyrightyear}[1]{\gdef\@copyrightyear{#1}}
+\def\@conferralyear{\the\year}
+\def\@copyrightyear{\@conferralyear}
+\newcommand{\advisor}[1]{\gdef\@dvisor{#1}}
+\def\@dvisor{Adviser Name}
+\newcommand{\committeechair}[1]{\gdef\@committeechair{#1}}
+\let\@committeechair\@empty
 
-%--------------------------------------------------------------------
-% Define abstract environment, because book class doesn't have one.
-%--------------------------------------------------------------------
+% Footer extends to 0.5 inch from the right paper edge.
+\def\ps@plain{%
+  \let\@oddhead\@empty\let\@evenhead\@empty
+  \def\@oddfoot{\hfil\normalfont\thepage\hspace*{-0.5in}}%
+  \let\@evenfoot\@oddfoot}
+\pagestyle{plain}
 
-\newenvironment{abstract}{%
-  \begin{titlepage}
-    %\pagestyle{empty}
-    \begin{center}
-      {\bf Abstract}\par\bigskip
-      {\Large \bf \@title}\par\bigskip
-      \@author \\
-%       Yale University \\
-      \the\year
-      \end{center}%
-  }{\end{titlepage}}%
-
-
-%--------------------------------------------------------------------
-% \advisor{}
-%--------------------------------------------------------------------
-
-\def\advisor#1{\gdef\@dvisor{#1}}
-\def\@dvisor{\@latex@warning@no@line{No \noexpand\advisor given}}
-
-
-%--------------------------------------------------------------------
-% Customize \maketitle
-%--------------------------------------------------------------------
-
-\renewcommand\maketitle{\begin{titlepage}%
-  \null \vskip 40\p@
-  \begin{center}%
-    {\LARGE\bf \@title \par}%
-    \vfil
-    \begin{singlespace}
-    {\large
-               A Dissertation\\
-      Presented to the Faculty of the Graduate School\\
-                 of\\
-              Yale University\\
-           in Candidacy for the Degree of\\
-         Doctor of Philosophy\par\vfil\vskip 6ex%
-                 by\\
-              \@author\par\vskip 1.5em%
-         Dissertation Director: \@dvisor\par
-    }\vskip 1.5em%
-    {\large \@date \par
+% Distribute the title, degree statement, and author block over the text area.
+% Keep the same font and point size as the body; do not force a subtitle break.
+\renewcommand{\maketitle}{%
+  \clearpage\pagenumbering{roman}\thispagestyle{empty}
+  \begingroup\normalfont\singlespacing
+  \setlength{\parindent}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \vbox to \dimexpr\textheight-0.1in\relax{%
+    \centering
+    \vspace*{1.07in}%
+    \@title\par
+    \vspace{\stretch{1.15}}%
+    A Dissertation\\
+    Presented to the Faculty of the Graduate School\\
+    of\\
+    Yale University\\
+    in Candidacy for the Degree of\\
+    Doctor of Philosophy\par
+    \vfill
+    by\\
+    \@author\par
+    \vspace{\baselineskip}%
+    Dissertation Adviser: \@dvisor\par
+    \ifx\@committeechair\@empty\else
+      Committee Chair: \@committeechair\par
+    \fi
+    \vspace{\baselineskip}%
+    \@date\par
     \ifdraft Draft of \today\par\fi
-    }%
-  \end{singlespace}
-  \end{center}
-  \end{titlepage}%
-  \global\let\maketitle\relax
-  \global\let\title\relax
-  \global\let\author\relax
-  \global\let\advisor\relax
-  \global\let\date\relax
-  \global\let\and\relax
-\pagestyle{plain}      % Page numbers at bottom center.
-\pagenumbering{roman}  % roman numerals.
-\addtocounter{page}{1} %This is page i, but not shown -- Next page is ii.
+  }%
+  \endgroup\clearpage
 }
-
-
-%--------------------------------------------------------------------
-% \makecopyright
-%--------------------------------------------------------------------
-
 \newcommand{\makecopyright}{%
-  \hbox{\hfil}\vspace{4in}\begin{center}
-  Copyright \copyright\ \the\year\ by \@author \\
-  All rights reserved.
+  \thispagestyle{empty}
+  \vspace*{3in}
+  \begin{center}\singlespacing
+    \copyright\ \@copyrightyear\ by \@author\\
+    All rights reserved.
+  \end{center}\clearpage
+}
+\newenvironment{abstract}{%
+  \clearpage\thispagestyle{plain}\doublespacing
+  \begin{center}\normalfont
+    Abstract\par
+    \@title\par
+    \@author\par
+    \@conferralyear\par
   \end{center}
-  \clearpage
-}%
-
+\raggedright\setlength{\parindent}{1.5em}%
+  \@endpefalse\everypar{}\indent\ignorespaces
+}{\par\clearpage}
+\newenvironment{laysummary}{%
+  \clearpage\thispagestyle{plain}\doublespacing
+  \begin{center}\normalfont Lay Summary\end{center}
+  \raggedright\setlength{\parindent}{1.5em}%
+  \@endpefalse\everypar{}\indent\ignorespaces
+}{\par\clearpage}
+% book's mainmatter forces recto pages; this dissertation is single-sided.
+\renewcommand{\mainmatter}{\clearpage\@mainmattertrue\pagenumbering{arabic}}
 \catcode`\@=12\relax
-
-% EOF
